@@ -1,34 +1,42 @@
 ## bill of materials
 <br />
 
-Kostprijs van **één lijnvolger**: Arduino Nano met breakout boards (BT05, DRV8833-module, QTR-8A, buck converter). Zie het [elektrisch schema](../technische%20tekeningen/elektronisch%20prototype/readme.md).
+Kostprijs van **één lijnvolger**: Arduino Nano ESP32 (dupe) met breakout boards (DRV8833-module, QTR-8A) op een testprint.
 
 * Prijzen zijn **per robot**: verzending en minimale bestelhoeveelheden zitten er niet in.
-* Bij onderdelen die per verpakking gekocht zijn (bv. 10 stuks) staat de prijs per stuk.
+* Bij onderdelen die per verpakking gekocht zijn (bv. 100 stuks) staat de prijs per stuk.
+* AliExpress-prijzen zijn de normale prijs, **zonder kortingen** (geen welkomstkorting, coupons of coins).
+* AliExpress-prijzen in dollar zijn omgerekend aan **1 € = 1,12 $** (koers oktober 2026).
 
 |volgnummer|naam|omschrijving|nieuw/recup|kostprijs/stuk|aantal|subtotaal|
 |----------|----|------------|-----------|--------------|------|---------|
-|1|Arduino Nano|Microcontroller (ATmega328P, 16 MHz, 5 V logica, 14 digitale I/O waarvan 6 PWM, 8 analoge ingangen), met ingebouwde power-led|nieuw|€ 3,74|1|€ 3,74|
-|2|BT05|Bluetooth Low Energy module (BLE 4.0, CC2541, HM-10 compatibel, UART 9600 baud, 3,3 V logica)|nieuw|€ 2,92|1|€ 2,92|
-|3|DRV8833|Dual H-brug motordriver module (2 kanalen, 2,7–10,8 V, 1,2 A continu / 2 A piek per kanaal, STBY-pin, geen nFAULT)|nieuw|€ 1,80|1|€ 1,80|
-|4|N20 micro gearmotor 30:1|DC-motor met metalen tandwielkast, nominaal 6 V, ± 1000 rpm onbelast bij 6 V|nieuw|€ 1,99|2|€ 3,98|
-|5|QTR-8A|Reflectiesensor-array met 8 QRE1113 IR-sensoren, analoge uitgangen, 5 V|nieuw|€ 12,59|1|€ 12,59|
-|6|Wielen N20|Rubber wiel met D-gat voor de as van de N20-motor|nieuw|€ 0,387|2|€ 0,77|
-|7|Li-Ion batterij 2S|Oplaadbare batterij 7,4 V, 2000 mAh, 2S, 15C, JST-stekker, incl. USB-oplaadkabel|nieuw|€ 14,90|1|€ 14,90|
-|8|Step-down buck converter (OT253-B47)|DC-DC converter 4,5–24 V in naar 5 V uit, max. 3 A; voeding 5 V logica vanuit de batterij|nieuw|€ 2,35|1|€ 2,35|
-|9|[Wipschakelaar klein](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/wipschakelaars/standaard-inbouw-wipschakelaar-klein)|Inbouw wipschakelaar aan/uit (2 pinnen), 250 VAC / 3 A; hoofdschakelaar batterij|nieuw|€ 0,45|1|€ 0,45|
-|10|Drukknop SKPRAAE010|Start/stop-knop (D2 naar GND)|nieuw|€ 0,332|1|€ 0,33|
-|11|Weerstand 1 kΩ|Spanningsdeler TX → RXD BT05, met draadjes (THT)|nieuw|€ 0,02|1|€ 0,02|
-|12|Weerstand 2 kΩ|Spanningsdeler TX → RXD BT05, met draadjes (THT)|nieuw|€ 0,02|1|€ 0,02|
-|13|Glijder: bout M3 × 20 mm|Bout met bolle kop (staal, verzinkt): derde steunpunt|nieuw|€ 0,03|1|€ 0,03|
-|14|Glijder: moer M3|Moeren om de hoogte van de glijder af te stellen|nieuw|€ 0,03|2|€ 0,06|
-|15|Montagebeugel N20|Witte kunststof motorbeugel met schroeven en moeren|nieuw|€ 0,102|2|€ 0,20|
-|  |  |  |  |**totaal**|  |**€ 44,16**|
+|1|Arduino Nano ESP32 (dupe)|ESP32-S3 Nano: microcontroller met WiFi en Bluetooth (BLE) ingebouwd, **3,3 V logica**, VIN-ingang voor de batterij|nieuw|€ 7,60|1|€ 7,60|
+|2|DRV8833|Dual H-brug motordriver module (2 kanalen, 2,7–10,8 V, 1,2 A continu / 2 A piek per kanaal)|nieuw|€ 0,97|1|€ 0,97|
+|3|N20 micro gearmotor 30:1|DC-motor met metalen tandwielkast, nominaal 6 V, ± 1000 rpm onbelast bij 6 V|nieuw|€ 1,99|2|€ 3,98|
+|4|QTR-8A (dupe)|Reflectiesensor-array met 8 QRE1113 IR-sensoren, analoge uitgangen; gevoed op **3,3 V** (3,3 V-bypass jumper gesloten)|nieuw|€ 10,40|1|€ 10,40|
+|5|Wielen N20|Rubber wiel met D-gat voor de as van de N20-motor, ± 30 mm|nieuw|€ 0,387|2|€ 0,77|
+|6|Li-Ion batterij 2S|Oplaadbare batterij 7,4 V, 2000 mAh, 2S, 15C, incl. USB-oplaadkabel|nieuw|€ 14,90|1|€ 14,90|
+|7|PTC-zekering 1,85 A|Herstelbare zekering (radiaal) in de plus van de batterij: beveiliging tegen kortsluiting|nieuw|€ 0,41|1|€ 0,41|
+|8|Elco 220 µF / 16 V|Buffercondensator op de voeding van de motoren|nieuw|€ 0,058|1|€ 0,06|
+|9|Weerstand R1 20 kΩ|Batterijmeting: spanningsdeler, kant batterij (THT)|nieuw|€ 0,02|1|€ 0,02|
+|10|Weerstand R2 10 kΩ|Batterijmeting: spanningsdeler, kant GND (THT). 8,4 V × 10/30 = 2,8 V op de ingang|nieuw|€ 0,02|1|€ 0,02|
+|11|Drukknop 6 × 6 mm|Standaard drukknop: start/stop|nieuw|€ 0,016|1|€ 0,02|
+|12|Schakelaar SMTS-102-C4B-N0|Aan/uit-schakelaar van de batterij: mini tuimelschakelaar 1P2T (ON-ON), COM in het midden + 2 contacten|nieuw|€ 0,18|1|€ 0,18|
+|13|Glijder: bout M2 bolle kop|Derde steunpunt van de robot|nieuw|€ 0,01|1|€ 0,01|
+|14|Glijder: moer M2|Moeren om de hoogte van de glijder af te stellen|nieuw|€ 0,01|2|€ 0,02|
+|15|Testprint 100 × 80 mm|Gaatjesprint: hoofdprint waarop alles gesoldeerd wordt|nieuw|€ 0,72|1|€ 0,72|
+|16|Testprint 100 × 50 mm|Kleine afgebroken stukjes: verbinding QTR-8A met de hoofdprint|nieuw|€ 0,33|1|€ 0,33|
+|17|Female header 1 × 15|Voetje voor de Nano ESP32 (insteekbaar)|nieuw|€ 0,061|2|€ 0,12|
+|18|Female header 1 × 8|Voetje voor de DRV8833-module (insteekbaar)|nieuw|€ 0,097|2|€ 0,19|
+|19|Motormount N20|Witte kunststof motorbeugel met schroeven en moeren|nieuw|€ 0,102|2|€ 0,20|
+|  |  |  |  |**totaal**|  |**€ 40,92**|
 
 
 > Het chassis van de robot staat nog niet in de BOM.
 >
 > **Motoren 6 V op een batterij van 7,4 V:** de N20 is gemaakt voor 6 V. In de code wordt de snelheid beperkt met PWM, zodat de gemiddelde spanning op de motor rond 6 V blijft (± 70–75 % PWM, zie [berekening toerental](#berekening-toerental-n20-motor-301)).
+>
+> **Batterijmeting:** de ESP32 mag maximaal 3,3 V op een ingang krijgen. Daarom zit de 20 kΩ aan de kant van de batterij en de 10 kΩ aan de kant van GND: bij een volle batterij (8,4 V) komt er 2,8 V op de ingang.
 
 <br />
 
