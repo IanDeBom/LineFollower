@@ -1,75 +1,88 @@
 # datasheets
 
-Datasheets van de componenten uit de [bill of materials](../bill%20of%20materials/readme.md). Het volgnummer verwijst naar de BOM.
+Datasheets van de elektrische componenten uit de [bill of materials](../bill%20of%20materials/readme.md). Het volgnummer verwijst naar de BOM.
 Voor onderdelen zonder officiële datasheet staan de specificaties met bron in een apart `.md`-bestand of hieronder.
 
 |volgnummer|component|datasheet|bron|
 |----------|---------|---------|----|
-|1|Arduino Nano|[arduino-nano.pdf](arduino-nano.pdf)|[Arduino](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf)|
-|  |ATmega328P (microcontroller op de Nano)|enkel online (± 33 MB)|[Microchip](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf)|
-|2|BT05 bluetooth module (BLE)|geen eigen datasheet, zie [specificaties hieronder](#bluetooth-module-bt05)|–|
-|  |HM-10 (BT05 is hiermee compatibel)|[hm-10.pdf](hm-10.pdf)|[DSD Tech / Cornell](https://people.ece.cornell.edu/land/courses/ece4760/PIC32/uart/HM10/DSD%20TECH%20HM-10%20datasheet.pdf)|
-|  |CC2541 (bluetooth-chip op de BT05)|[cc2541.pdf](cc2541.pdf)|[Texas Instruments](https://www.ti.com/lit/ds/symlink/cc2541.pdf)|
-|3|DRV8833 module|chip: [drv8833.pdf](drv8833.pdf), pinout module: [zie hieronder](#drv8833-module)|[Texas Instruments](https://www.ti.com/lit/ds/symlink/drv8833.pdf)|
-|4|N20 micro gearmotor 30:1 6 V|[n20-motor-30-1.md](n20-motor-30-1.md)|[Pololu #1093](https://www.pololu.com/product/1093) (referentie)|
-|5|QTR-8A reflectiesensor array|[qtr-8a.pdf](qtr-8a.pdf)|[Pololu](https://www.pololu.com/docs/pdf/0J12/QTR-8x.pdf)|
+|1|Arduino Nano ESP32 (dupe)|[arduino-nano-esp32.pdf](arduino-nano-esp32.pdf) (origineel, dezelfde pinout), zie [opmerkingen hieronder](#arduino-nano-esp32-dupe)|[Arduino ABX00083](https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf)|
+|  |ESP32-S3 (chip op de Nano ESP32)|[esp32-s3.pdf](esp32-s3.pdf)|[Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)|
+|2|DRV8833 motordriver (Pololu carrier)|chip: [drv8833.pdf](drv8833.pdf), pinout carrier: [zie hieronder](#drv8833-pololu-carrier)|[Texas Instruments](https://www.ti.com/lit/ds/symlink/drv8833.pdf), [Pololu #2130](https://www.pololu.com/product/2130)|
+|3|N20 micro gearmotor 30:1 6 V|[n20-motor-30-1.md](n20-motor-30-1.md)|[Pololu #1093](https://www.pololu.com/product/1093) (referentie)|
+|4|QTR-8A reflectiesensor array (dupe)|[qtr-8a.pdf](qtr-8a.pdf)|[Pololu](https://www.pololu.com/docs/pdf/0J12/QTR-8x.pdf)|
 |  |QRE1113 (sensor op de QTR-8A)|[qre1113.pdf](qre1113.pdf)|[SparkFun](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/QRE1113.pdf)|
-|7|Li-Ion batterij 2S 7,4 V 2000 mAh|[batterij-2s-li-ion.md](batterij-2s-li-ion.md)|productomschrijving aankoop|
-|8|Step-down buck converter OT253-B47|geen datasheet, zie [specificaties hieronder](#step-down-buck-converter-ot253-b47)|[Otronic](https://otronic.nl/en/step-down-buck-converter-from-45v-24v-to-5v-3a-4r.html)|
-|9|Wipschakelaar klein|geen datasheet, zie [specificaties hieronder](#wipschakelaar-klein)|[Tinytronics](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/wipschakelaars/standaard-inbouw-wipschakelaar-klein)|
-|10|SKPRAAE010 drukknop|[skpraae010.pdf](skpraae010.pdf)|[LCSC C127484](https://www.lcsc.com/product-detail/C127484.html)|
+|6|Li-Ion batterij 2S 7,4 V 2000 mAh|[batterij-2s-li-ion.md](batterij-2s-li-ion.md)|productomschrijving aankoop|
+|7|PTC-zekering 1,85 A (radiaal)|[bourns-mf-r.pdf](bourns-mf-r.pdf) (reeks MF-R, type MF-R185)|[Bourns](https://www.bourns.com/docs/Product-Datasheets/mfr.pdf)|
+|8|Elco 220 µF / 16 V|geen datasheet, zie [specificaties hieronder](#elco-220-µf--16-v)|[AliExpress](https://www.aliexpress.com/w/wholesale-16v-power-capacitor.html)|
+|9 – 10|Weerstanden 20 kΩ en 10 kΩ|geen datasheet nodig: metaalfilm, 1/4 W, 1 %|[AliExpress](https://www.aliexpress.us/item/3256801814186149.html)|
+|11|Drukknop 6 × 6 mm|geen datasheet, zie [specificaties hieronder](#drukknop-6--6-mm)|[AliExpress](https://www.aliexpress.us/item/3256806618003934.html)|
+|12|Schakelaar SMTS-102-C4B-N0|[smts-102-c4b-n0.pdf](smts-102-c4b-n0.pdf)|[LCSC C48393108](https://www.lcsc.com/product-detail/C48393108.html)|
 
-### bluetooth module BT05
+### Arduino Nano ESP32 (dupe)
 
-De BT05 is een goedkope **Bluetooth Low Energy (BLE 4.0)** module met een CC2541-chip, compatibel met de HM-10. Er bestaat geen officiële datasheet van de BT05 zelf; de HM-10 datasheet geldt grotendeels (AT-commando's, service/characteristic).
-
-|parameter|waarde|
-|---------|------|
-|bluetooth|4.0 BLE (werkt met iPhone en Android, **niet** als COM-poort in Windows)|
-|chip|TI CC2541|
-|voeding (VCC)|3,6 – 6 V (spanningsregelaar op de module), aangesloten op 5 V|
-|logica (RXD / TXD)|3,3 V → spanningsdeler op RXD nodig bij een 5 V microcontroller|
-|baudrate|9600 (standaard)|
-|service / characteristic|`FFE0` / `FFE1`|
-|aansluitingen|STATE, RXD, TXD, GND, VCC, EN|
-|led op de module|knippert = niet verbonden, brandt = verbonden|
-
-### DRV8833 module
-
-De module heeft andere pinnamen dan de chip in de datasheet:
-
-|module|DRV8833 chip|functie|
-|------|------------|-------|
-|AIN1 / AIN2|AIN1 / AIN2|ingangen motor A|
-|BIN1 / BIN2|BIN1 / BIN2|ingangen motor B|
-|STBY|nSLEEP|hoog = driver aan|
-|AO1 / AO2|AOUT1 / AOUT2|uitgangen motor A|
-|BO1 / BO2|BOUT1 / BOUT2|uitgangen motor B|
-|VM|VM|voeding motoren (2,7 – 10,8 V)|
-|GND|GND||
-|NC|–|niet aangesloten|
-
-De nFAULT-uitgang van de chip is op deze module **niet** naar buiten gebracht.
-
-### step-down buck converter OT253-B47
-
-De verkoper publiceert geen datasheet en vermeldt niet welke chip er op de module zit. Specificaties volgens de [productpagina](https://otronic.nl/en/step-down-buck-converter-from-45v-24v-to-5v-3a-4r.html):
+De gebruikte board is een goedkope **ESP32-S3 Nano**: dezelfde vorm en pinout als de originele Arduino Nano ESP32. Er bestaat geen aparte datasheet van de dupe; die van het origineel wordt als referentie gebruikt.
 
 |parameter|waarde|
 |---------|------|
-|ingangsspanning|4,5 – 24 V|
-|uitgangsspanning|0,8 – 17 V instelbaar via potentiometer, of vast 1,8 / 2,5 / 3,3 / 5 / 9 / 12 V (ADJ-jumper doorknippen en gewenste jumper solderen)|
-|uitgangsstroom|max. 3 A bij 5 V, 2,1 A continu|
-|rendement|97,5 % (6,5 V → 5 V, 0,7 A), 94 % (12 V → 5 V, 1 A)|
-|aansluitingen|IN+, GND, VO+, EN (laag = uitgang uit)|
-|afmetingen|20 × 11 × 5 mm|
+|chip|ESP32-S3 (dual-core, 240 MHz)|
+|logica|**3,3 V**: geen enkele pin mag meer dan 3,3 V krijgen|
+|voeding|VIN 6 – 21 V of USB-C (5 V)|
+|5 V-pin|geen: enkel VBUS geeft 5 V als de board via USB gevoed wordt|
+|draadloos|WiFi en Bluetooth LE (ingebouwd, geen aparte bluetoothmodule nodig)|
+|pinnen|14 digitaal + 8 analoog (A0 – A7)|
 
-### wipschakelaar klein
+Opmerkingen voor de lijnvolger:
+* De batterij (6,0 – 8,4 V) gaat rechtstreeks naar **VIN**. VIN moet minstens 6 V zijn: bij een bijna lege batterij kan de board uitvallen. Tijdig opladen.
+* De QTR-8A wordt gevoed op **3,3 V**, zodat de analoge uitgangen nooit boven 3,3 V komen.
+* De batterijmeting gebeurt via een spanningsdeler (20 kΩ / 10 kΩ): 8,4 V × 10/30 = 2,8 V op de analoge ingang.
 
-Geen datasheet. Specificaties volgens de [productpagina van Tinytronics](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/wipschakelaars/standaard-inbouw-wipschakelaar-klein):
+### DRV8833 Pololu carrier
+
+Pinnen van de [Pololu DRV8833 carrier](https://www.pololu.com/product/2130) (2 rijen van 8 pinnen):
+
+|pin|functie|
+|---|-------|
+|VIN|voeding motoren 2,7 – 10,8 V, beveiligd tegen ompolen|
+|VMM|motorvoeding ná de ompoolbeveiliging (uitgang)|
+|GND|massa|
+|AOUT1 / AOUT2|uitgangen motor A|
+|BOUT1 / BOUT2|uitgangen motor B|
+|AIN1 / AIN2|ingangen motor A (PWM mogelijk), standaard laag|
+|BIN1 / BIN2|ingangen motor B (PWM mogelijk), standaard laag|
+|nSLEEP (SLP)|laag = driver slaapt; op de board al naar hoog getrokken|
+|nFAULT (FLT)|wordt laag bij overstroom, oververhitting of te lage spanning (open drain: pull-up nodig)|
+|AISEN / BISEN|stroommeting, standaard aan GND (niet gebruikt)|
+
+* 1,2 A continu / 2 A piek per kanaal.
+* De ingangen werken met 3 V en 5 V logica, dus rechtstreeks aan te sluiten op de Nano ESP32.
+
+### elco 220 µF / 16 V
+
+Generieke elektrolytische condensator, geen datasheet. Specificaties volgens de productpagina:
 
 |parameter|waarde|
 |---------|------|
-|type|inbouw wipschakelaar aan/uit (I/O), 2 pinnen|
-|max. belasting|250 VAC, 3 A|
-|inbouwmaat|8,5 × 13,5 mm|
+|capaciteit|220 µF|
+|max. spanning|16 V (batterij max. 8,4 V)|
+|afmetingen|6 × 7 mm, radiaal|
+
+Let op de polariteit: het lange beentje is de plus, de streep op de behuizing is de min.
+
+### drukknop 6 × 6 mm
+
+Generieke drukknop (tactile switch), geen datasheet.
+
+|parameter|waarde|
+|---------|------|
+|afmetingen|6 × 6 mm|
+|type|maakcontact, enkel gesloten zolang hij ingedrukt is|
+|montage|door de print (THT)|
+
+### schakelaar SMTS-102-C4B-N0
+
+|parameter|waarde|
+|---------|------|
+|type|sub-miniatuur tuimelschakelaar, 1P2T (ON-ON)|
+|aansluitingen|3 pinnen: COM in het midden, links en rechts een contact|
+
+Aansluiten als aan/uit: batterij-plus op COM, één buitenste pin naar de robot, de andere buitenste pin niet aansluiten.
