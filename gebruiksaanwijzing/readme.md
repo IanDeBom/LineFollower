@@ -17,8 +17,15 @@
 4. Typ een commando en verstuur het. De antwoorden van de robot verschijnen in hetzelfde venster.
 
 **Met een laptop (USB):**
-1. Sluit de Nano ESP32 aan met een USB-C-kabel.
-2. Open de seriële monitor van de Arduino IDE op **115200 baud**, met regeleinde **Newline**.
+
+> **USB enkel aansluiten als S1 uit staat.**
+> * Bij een goedkope Nano ESP32 (dupe) is niet zeker dat USB en de batterij (VIN) van elkaar beveiligd zijn: met S1 aan kunnen ze tegen elkaar in werken.
+> * Met S1 aan kunnen de motoren draaien terwijl de kabel vastzit: de robot kan van de tafel rijden of de USB-poort beschadigen.
+> * Via USB alleen draaien de motoren niet (de DRV8833 krijgt geen spanning) en start de robot niet (`Geen batterij gedetecteerd`). Rijden en de batterij testen gebeurt via bluetooth.
+
+1. Zet S1 uit.
+2. Sluit de Nano ESP32 aan met een USB-C-kabel.
+3. Open de seriële monitor van de Arduino IDE op **115200 baud**, met regeleinde **Newline**.
 
 #### commando's
 calw  

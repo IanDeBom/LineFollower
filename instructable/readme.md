@@ -94,14 +94,14 @@ compileer en upload het programma
 2. **Tools → Board → Boards Manager**: installeer **Arduino ESP32 Boards**.
 3. Open [code/finaal/linefollower/linefollower.ino](../code/finaal/linefollower/linefollower.ino).
 4. Pas bovenaan `S6_DEFECT` aan: `true` als sensor 6 defect is, anders `false`.
-5. Sluit de Nano ESP32 aan met een USB-C-kabel.
+5. Zet S1 **uit** en sluit dan pas de Nano ESP32 aan met een USB-C-kabel. Nooit USB aansluiten als S1 aan staat.
 6. Kies **Tools → Board → Arduino ESP32 Boards → Arduino Nano ESP32** en de juiste poort.
 7. Klik **Upload**.
 
 ### stap 11
 test, kalibreer en rijd  
 
-1. Zet S1 aan en verbind via bluetooth (zie [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md#verbinding-maken)).
+1. Haal de USB-kabel los, zet S1 aan en verbind via bluetooth (zie [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md#verbinding-maken)).
 2. Stuur `bat` en controleer de batterijspanning met de multimeter. Wijkt ze af: stuur `vcal=<gemeten spanning>` en `save`.
 3. Kalibreer: alle sensoren op wit → `calw`, alle sensoren op zwart → `calb`.
 4. Zet de robot op de lijn en druk op S2.
