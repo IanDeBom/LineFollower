@@ -2,7 +2,7 @@
 
 Een instructable is een stappenplan - zonder verdere uitleg - hoe je vertrekkend van de bill of materials en gebruik makend van de technische tekeningen de robot kan nabouwen. Ook de nodige stappen om de microcontroller te compileren en te uploaden staan beschreven.  
 
-Benodigd gereedschap: soldeerbout, soldeertin, montagedraad, kniptang, multimeter, kleine schroevendraaier, lijmpistool (hete lijm).
+Benodigd gereedschap: soldeerbout, soldeertin, montagedraad, kniptang, multimeter, kleine schroevendraaier, lijmpistool (hete lijm), krimpkous.
 
 ### stap 1
 bestel alle componenten uit de [bill of materials](../bill%20of%20materials/readme.md)  
@@ -51,8 +51,9 @@ monteer en verbind de QTR-8A
 
 1. Sluit de 3,3 V-jumper op de QTR-8A met een beetje soldeertin.
 2. Breek kleine stukjes van de testprint 100 × 50 mm.
-3. Verbind de QTR-8A met die stukjes aan de onderkant van de hoofdprint, vooraan.
-4. Soldeer de draden volgens deze tabel:
+3. Zet die stukjes loodrecht tussen de QTR-8A en de onderkant van de hoofdprint, vooraan, en lijm ze vast met hete lijm.
+4. Schuif op elke draad een stukje krimpkous.
+5. Soldeer de draden volgens deze tabel:
 
 |QTR-8A|Nano ESP32|
 |------|----------|
@@ -61,16 +62,17 @@ monteer en verbind de QTR-8A
 |VCC|3V3|
 |GND|GND|
 
+6. Schuif de krimpkous over de soldeerverbindingen aan de QTR-8A en krimp ze met een föhn of aansteker.
+
 ### stap 7
 monteer de motoren  
 
 1. Klik elke N20-motor in een motormount.
-2. Plak isolatietape op de onderkant waar de motoren komen.
-3. Schroef de motormounts aan de onderkant van de hoofdprint, links en rechts.
-4. Soldeer 2 draden aan elke motor.
-5. Linkermotor: draden aan AOUT1 en AOUT2 van de DRV8833.
-6. Rechtermotor: draden aan BOUT2 en BOUT1 van de DRV8833.
-7. Duw de wielen op de assen.
+2. Lijm de motormounts met hete lijm aan de onderkant van de hoofdprint, links en rechts, op een plaats zonder soldeerpunten.
+3. Soldeer 2 draden aan elke motor.
+4. Linkermotor: draden aan AOUT1 en AOUT2 van de DRV8833.
+5. Rechtermotor: draden aan BOUT2 en BOUT1 van de DRV8833.
+6. Duw de wielen op de assen.
 
 ### stap 8
 monteer de glijder  

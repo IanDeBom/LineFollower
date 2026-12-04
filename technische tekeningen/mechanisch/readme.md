@@ -9,7 +9,7 @@
 |kant|onderdelen|
 |----|----------|
 |bovenkant|-U1 Nano ESP32 (USB-C naar rechts), -U2 DRV8833, -X1 schroefklem batterij, -S1 schakelaar, -S2 drukknop, -G1 batterij (dwars boven de wielas, vastgezet met hete lijm)|
-|onderkant (gestreept)|-U3 QTR-8A vooraan, -M1/-M2 N20-motoren in motormounts bij de wielas, -F1 PTC, -C1, -R1/-R2, alle draden|
+|onderkant (gestreept)|-U3 QTR-8A vooraan (op loodrechte stukjes testprint, hete lijm), -M1/-M2 N20-motoren in motormounts bij de wielas (hete lijm), -F1 PTC, -C1, -R1/-R2, alle draden|
 
 Belangrijke maten:
 
@@ -24,7 +24,8 @@ De maten met ± zijn bij benadering (volgens de plaatsingsschets).
 
 Aandachtspunten:
 
-* Onder de motoren geen soldeerpunten: plak er isolatietape over.
+* Onder de motoren geen soldeerpunten: de motormounts worden er met hete lijm op gelijmd.
+* De soldeerverbindingen van de QTR-8A zijn afgeschermd met krimpkous.
 * QTR-8A altijd op 3V3 (3,3 V-jumper gesloten), nooit op 5 V.
 * Drukknop met 4 pootjes: gebruik 2 diagonale pootjes (1 en 4), dan zit de knop altijd tussen D10 en GND.
 * VBUS, B0, B1, RST van de Nano en FLT, SLP, VMM, ISEN van de DRV8833 niet aansluiten.
