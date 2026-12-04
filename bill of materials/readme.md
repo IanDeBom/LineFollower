@@ -36,7 +36,7 @@ Kostprijs van **één lijnvolger**: Arduino Nano ESP32 (dupe) met breakout board
 
 > **Chassis:** de testprint van 100 × 80 mm (nr. 15) is meteen het chassis: alle onderdelen, de motormounts en de glijder worden erop gemonteerd. Zie de [plaatsingstekening](../technische%20tekeningen/mechanisch/readme.md).
 >
-> **Motoren 6 V op een batterij van 7,4 V:** de N20 is gemaakt voor 6 V. In de code wordt de snelheid beperkt met PWM, zodat de gemiddelde spanning op de motor rond 6 V blijft (± 70–75 % PWM, zie [berekening toerental](#berekening-toerental-n20-motor-301)).
+> **Motoren 6 V op een batterij van 7,4 V:** de N20 is gemaakt voor 6 V. De code beperkt de motorsturing met de parameter `max=` (PWM in %). Met de standaardwaarde `max=90` is de gemiddelde motorspanning bij een volle batterij ± 7,6 V; met `max=70` blijft ze rond 6 V (zie [berekening toerental](#berekening-toerental-n20-motor-301) en de [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md#commandos)).
 >
 > **Batterijmeting:** de ESP32 mag maximaal 3,3 V op een ingang krijgen. Daarom zit de 20 kΩ aan de kant van de batterij en de 10 kΩ aan de kant van GND: bij een volle batterij (8,4 V) komt er 2,8 V op de ingang.
 

@@ -58,7 +58,7 @@ reset
 |`kp=` `ki=` `kd=`|PID-parameters|0,015 / 0 / 0,20|
 |`vs=`|snelheid op rechte stukken (%)|40|
 |`vc=`|snelheid in bochten (%)|25|
-|`max=` / `min=`|maximale motorsturing / minimale sturing waarbij de motor nog draait (%)|90 / 45|
+|`max=` / `min=`|maximale motorsturing / minimale sturing waarbij de motor nog draait (%). Met `max=90` krijgen de 6 V-motoren op een volle batterij ± 7,6 V; `max=70` houdt ze rond 6 V|90 / 45|
 |`acc=` / `brk=`|hoe snel de robot versnelt / afremt (%/s, 0 = meteen)|150 / 0|
 |`es=` / `ec=`|afwijking waaronder het een recht stuk is / waarboven het een bocht is|500 / 1200|
 |`st=`|hoe lang (ms) de lijn recht moet zijn voor de robot versnelt|150|
@@ -80,7 +80,7 @@ reset
 |`tel=0/1`|tijdens het rijden elke 100 ms positie, snelheid en spanning sturen|0|
 |`save`|instellingen bewaren||
 |`reset`|alles terug naar de standaardwaarden (nog niet bewaard)||
-|`?`|alle instellingen tonen||
+|`?`|alle instellingen tonen, ook de batterij, de decay (slow = actief remmen) en of de robot gekalibreerd is||
 
 * Instellingen veranderen kan enkel als de robot stilstaat. Tijdens het rijden werken alleen `stop`, `bat` en `tel=`.
 * Een gewijzigde instelling is pas bewaard na `save`. De kalibratie en het logboek worden automatisch bewaard.

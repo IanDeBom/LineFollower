@@ -1,7 +1,8 @@
 // =====================================================================
-//  Lijnvolger Plan B – volledig programma v7
+//  Lijnvolger Plan B – volledig programma v8
+//  + slow decay (actief remmen) op de DRV8833 -> strakker in bochten
 //  + batterijmeting (deler 20k/10k op D6) + ijking + LiPo-beveiliging
-//  + optionele spanningscompensatie (vergelijkbare runs bij elke laadtoestand)
+//  + optionele spanningscompensatie
 //  + rondetijdmeting via kruispuntdetectie (vliegende ronde + tussentijd)
 //  + logboek van alle rondes MET parameters en spanning, bewaard in flash
 //  + CSV-export (Excel BE: ; en decimale komma) + samenvatting per run
@@ -36,6 +37,7 @@
 #include <Preferences.h>
 
 // ---------------- vaste instellingen ----------------
+const bool  SLOW_DECAY    = true;     // true = actief remmen, false = uitbollen (oud gedrag)
 const bool  S6_DEFECT     = true;
 const bool  INVERT_LINKS  = false;
 const bool  INVERT_RECHTS = true;
@@ -44,8 +46,8 @@ const int   BLACK_LEVEL   = 700;
 const int   CROSS_COUNT   = 6;
 const int   LOG_MAX       = 60;
 const float DIV_FACTOR    = (20.0 + 10.0) / 10.0;   // R1 = 20k boven, R2 = 10k onder
-const float V_NOM_MV      = 7400.0;   // referentiespanning voor compensatie
-const int   NO_BAT_MV     = 3000;     // onder deze waarde: geen batterij (USB)
+const float V_NOM_MV      = 7400.0;
+const int   NO_BAT_MV     = 3000;
 const unsigned long LOW_BAT_MS = 2000;
 
 // ---------------- pinnen ----------------
@@ -76,10 +78,10 @@ struct Settings {
   int   laps;
   int   trackLen;
   int   cMinMs;
-  float vcal;        // ijkfactor batterijmeting
-  bool  vComp;       // spanningscompensatie aan/uit
-  int   vWarnMv;     // waarschuwing
-  int   vCutMv;      // stop / niet starten
+  float vcal;
+  bool  vComp;
+  int   vWarnMv;
+  int   vCutMv;
 };
 const Settings DEFAULTS = {
   0.015, 0.0, 0.20,      // kp ki kd
@@ -136,7 +138,7 @@ bool  halfDone = false;
 int   lapsDone = 0;
 unsigned long bestLap = 0;
 
-float vbatMv = 0;                // gefilterde batterijspanning
+float vbatMv = 0;
 unsigned long lowSince = 0;
 bool  warnedThisRun = false;
 float minVRun = 0;
@@ -210,7 +212,7 @@ void setupBLE() {
 }
 
 // ---------------- batterij ----------------
-float readBatRawMv(int samples) {           // zonder ijkfactor
+float readBatRawMv(int samples) {
   long sum = 0;
   for (int i = 0; i < samples; i++) sum += analogReadMilliVolts(BAT_PIN);
   return (float)sum / samples * DIV_FACTOR;
@@ -218,12 +220,12 @@ float readBatRawMv(int samples) {           // zonder ijkfactor
 
 bool batPresent() { return vbatMv > NO_BAT_MV; }
 
-void updateBattery() {                       // elke 10 ms, gefilterd
+void updateBattery() {
   static unsigned long last = 0;
   if (millis() - last < 10) return;
   last = millis();
   float mv = readBatRawMv(4) * cfg.vcal;
-  vbatMv = 0.95 * vbatMv + 0.05 * mv;        // ± 200 ms tijdsconstante
+  vbatMv = 0.95 * vbatMv + 0.05 * mv;
 
   if (state == RUNNING) {
     if (vbatMv < minVRun) minVRun = vbatMv;
@@ -243,7 +245,7 @@ void updateBattery() {                       // elke 10 ms, gefilterd
 String batText() {
   if (!batPresent()) return "geen batterij (USB)";
   float cell = vbatMv / 2000.0;
-  int pct = constrain((int)((cell - 3.3) / (4.2 - 3.3) * 100), 0, 100);   // ruwe schatting
+  int pct = constrain((int)((cell - 3.3) / (4.2 - 3.3) * 100), 0, 100);
   String s = String(vbatMv / 1000.0, 2) + " V (" + String(cell, 2) + " V/cel, ~" + String(pct) + "%)";
   if (vbatMv < cfg.vCutMv)       s += " LEEG - laden!";
   else if (vbatMv < cfg.vWarnMv) s += " bijna leeg";
@@ -262,7 +264,7 @@ void updateLed() {
   bool low = batPresent() && vbatMv < cfg.vWarnMv;
   switch (state) {
     case IDLE:
-      if (low) setStatus(blink, 0, !blink);                 // rood/blauw = batterij laag
+      if (low) setStatus(blink, 0, !blink);
       else     setStatus(0, 0, 1);
       break;
     case RUNNING:
@@ -278,14 +280,22 @@ void updateLed() {
 // ---------------- motoren ----------------
 void motor(int in1, int in2, int pwm) {
   pwm = constrain(pwm, -255, 255);
-  if (pwm >= 0) { analogWrite(in1, pwm); analogWrite(in2, 0); }
-  else          { analogWrite(in1, 0);   analogWrite(in2, -pwm); }
+  if (SLOW_DECAY) {
+    // slow decay: tijdens PWM-uit-tijd worden de motorpolen kortgesloten (actief remmen)
+    // pwm = 0 -> beide hoog -> motor remt
+    if (pwm >= 0) { analogWrite(in1, 255);       analogWrite(in2, 255 - pwm); }
+    else          { analogWrite(in1, 255 + pwm); analogWrite(in2, 255); }
+  } else {
+    // fast decay: tijdens PWM-uit-tijd bolt de motor uit
+    if (pwm >= 0) { analogWrite(in1, pwm); analogWrite(in2, 0); }
+    else          { analogWrite(in1, 0);   analogWrite(in2, -pwm); }
+  }
 }
 
 float applyDeadband(float pct) {
   if (fabs(pct) < 2.0) return 0;
   float mag = cfg.minPct + fabs(pct) * (100.0 - cfg.minPct) / 100.0;
-  if (cfg.vComp && batPresent()) mag *= V_NOM_MV / vbatMv;   // zelfde effectieve spanning
+  if (cfg.vComp && batPresent()) mag *= V_NOM_MV / vbatMv;
   mag = min(mag, (float)cfg.maxPct);
   return pct > 0 ? mag : -mag;
 }
@@ -562,7 +572,7 @@ void startRun() {
   runStart = millis();
   state = RUNNING;
   send("START run " + String(runId) + " | " + String(vbatMv / 1000.0, 2) + " V" +
-       (cfg.vComp ? " (compensatie aan)" : ""));
+       (cfg.vComp ? " (compensatie aan)" : "") + (SLOW_DECAY ? " | slow decay" : " | fast decay"));
 }
 
 void stopRun(const char *reason, bool lost) {
@@ -647,7 +657,8 @@ void showAll() {
   send("vcomp=" + String(cfg.vComp ? 1 : 0) + " vwarn=" + String(cfg.vWarnMv / 1000.0, 2) +
        " vcut=" + String(cfg.vCutMv / 1000.0, 2) + " vcal=" + String(cfg.vcal, 4));
   send("bat=" + batText());
-  send("kal=" + String(isCalibrated() ? "ok" : "NEE") + " log=" + String(logCount) + "/" +
+  send("decay=" + String(SLOW_DECAY ? "slow (remmen)" : "fast (uitbollen)") +
+       " kal=" + String(isCalibrated() ? "ok" : "NEE") + " log=" + String(logCount) + "/" +
        String(LOG_MAX) + " laatste run=" + String(runId));
 }
 
@@ -684,7 +695,7 @@ void handleCommand(String cmd) {
   else if (cmd.startsWith("vwarn=")) cfg.vWarnMv = constrain((int)(cmd.substring(6).toFloat() * 1000), 6000, 8400);
   else if (cmd.startsWith("vcut="))  cfg.vCutMv  = constrain((int)(cmd.substring(5).toFloat() * 1000), 6000, 8000);
   else if (cmd.startsWith("vcal=")) {
-    float target = cmd.substring(5).toFloat() * 1000;   // multimeterwaarde in V
+    float target = cmd.substring(5).toFloat() * 1000;
     float meas = readBatRawMv(64);
     if (meas < NO_BAT_MV || target < 5000 || target > 9000) { send("vcal mislukt: batterij aan? waarde in V, bv. vcal=7.57"); return; }
     cfg.vcal = constrain(target / meas, 0.7, 1.3);
@@ -734,14 +745,14 @@ void setup() {
   pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT);
   stopMotors();
   analogReadResolution(12);
-  analogSetPinAttenuation(BAT_PIN, ADC_11db);   // bereik tot ± 3,1 V
+  analogSetPinAttenuation(BAT_PIN, ADC_11db);
 
   loadAll();
-  vbatMv = readBatRawMv(64) * cfg.vcal;          // startwaarde voor het filter
+  vbatMv = readBatRawMv(64) * cfg.vcal;
   setupBLE();
   state = isCalibrated() ? IDLE : NOT_CAL;
   delay(500);
-  send("Lijnvolger v7 klaar. Typ ? voor instellingen.");
+  send("Lijnvolger v8 klaar. Typ ? voor instellingen.");
   showAll();
 }
 
