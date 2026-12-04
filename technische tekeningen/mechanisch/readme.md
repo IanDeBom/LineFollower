@@ -8,7 +8,7 @@
 
 |kant|onderdelen|
 |----|----------|
-|bovenkant|-U1 Nano ESP32 (USB-C naar rechts), -U2 DRV8833, -X1 schroefklem batterij, -S1 schakelaar, -S2 drukknop, -G1 batterij (dwars boven de wielas, velcro)|
+|bovenkant|-U1 Nano ESP32 (USB-C naar rechts), -U2 DRV8833, -X1 schroefklem batterij, -S1 schakelaar, -S2 drukknop, -G1 batterij (dwars boven de wielas, vastgezet met hete lijm)|
 |onderkant (gestreept)|-U3 QTR-8A vooraan, -M1/-M2 N20-motoren in motormounts bij de wielas, -F1 PTC, -C1, -R1/-R2, alle draden|
 
 Belangrijke maten:
@@ -20,7 +20,7 @@ Belangrijke maten:
 |sensorlijn – wielas|± 82 mm|
 |gewicht robot (met batterij)|176 g|
 
-De maten met ± komen uit de plaatsingsschets en zijn niet nagemeten op de robot.
+De maten met ± zijn bij benadering (volgens de plaatsingsschets).
 
 Aandachtspunten:
 

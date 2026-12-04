@@ -16,7 +16,7 @@
 <line x1="94.0" y1="200.4" x2="204.4" y2="200.4" stroke="#3d6b38" stroke-width="1" stroke-dasharray="5,3"/>
 <rect x="220.0" y="528.0" width="420.0" height="210.0" rx="2" fill="#f3c64b" fill-opacity="0.85" stroke="#8a6d10" stroke-width="1.5"/>
 <text x="430.0" y="585.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#4a3a00">-G1  batterij 2S Li-Ion 7,4 V</text>
-<text x="430.0" y="607.2" font-size="10" text-anchor="middle" font-weight="normal" fill="#4a3a00">bovenkant, dwars boven de as · velcro</text>
+<text x="430.0" y="607.2" font-size="10" text-anchor="middle" font-weight="normal" fill="#4a3a00">bovenkant, dwars boven de as · hete lijm</text>
 <rect x="214.0" y="654.0" width="156.0" height="66.0" rx="2" fill="#ffffff" fill-opacity="0.55" stroke="#4a3b1c" stroke-width="1.5" stroke-dasharray="6,4"/>
 <text x="292.0" y="682.8" font-size="10" text-anchor="middle" font-weight="bold" fill="#4a3b1c">-M1 N20 links</text>
 <text x="292.0" y="703.2" font-size="9" text-anchor="middle" font-weight="normal" fill="#4a3b1c">(onderkant, in motormount)</text>

@@ -2,7 +2,7 @@
 
 Een instructable is een stappenplan - zonder verdere uitleg - hoe je vertrekkend van de bill of materials en gebruik makend van de technische tekeningen de robot kan nabouwen. Ook de nodige stappen om de microcontroller te compileren en te uploaden staan beschreven.  
 
-Benodigd gereedschap: soldeerbout, soldeertin, montagedraad, kniptang, multimeter, kleine schroevendraaier.
+Benodigd gereedschap: soldeerbout, soldeertin, montagedraad, kniptang, multimeter, kleine schroevendraaier, lijmpistool (hete lijm).
 
 ### stap 1
 bestel alle componenten uit de [bill of materials](../bill%20of%20materials/readme.md)  
@@ -85,7 +85,7 @@ sluit de batterij aan
 
 1. Zet S1 op uit.
 2. Meet met de multimeter de weerstand tussen VBAT en GND: er mag geen kortsluiting zijn.
-3. Bevestig de batterij op de bovenkant, boven de as van de motoren, met velcro.
+3. Bevestig de batterij op de bovenkant, boven de as van de motoren, met hete lijm.
 4. Schroef de rode draad (+) in de + van de schroefklem, de zwarte draad (−) in de −.
 5. Steek de Nano ESP32 en de DRV8833 in hun headers.
 

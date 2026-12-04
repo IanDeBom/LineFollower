@@ -25,7 +25,7 @@ distance sensor - motors: ± 82 mm (sensorlijn tot wielas, volgens de [plaatsing
 
 weight: 176 g (met batterij)
 
-speed: doel ≥ 1 m/s (theoretisch ± 1,8 m/s onbelast, zie [berekening toerental](bill%20of%20materials/readme.md#berekening-toerental-n20-motor-301))
+speed: gemiddeld ± 0,55 m/s gemeten over de rondetijden (theoretisch ± 1,8 m/s onbelast, zie [berekening toerental](bill%20of%20materials/readme.md#berekening-toerental-n20-motor-301))
 
 kostprijs: ± € 41,50 per robot (zie [bill of materials](bill%20of%20materials/readme.md))
 
