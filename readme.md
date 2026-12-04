@@ -5,7 +5,7 @@ De robot volgt een zwarte lijn op wit papier met 8 IR-sensoren en een PID-regeli
 
 De robot is opgebouwd met een Arduino Nano ESP32 en breakout boards op een testprint (plan B).
 
-![A description of my image](images/empty.png)
+![plaatsing van de onderdelen op de testprint](technische%20tekeningen/mechanisch/plaatsing_planB.svg)
 
 ## specifications
 
@@ -21,9 +21,9 @@ batteries: 2S Li-Ion 7,4 V, 2000 mAh, beveiligd met een PTC-zekering van 1,85 A
 
 wireless communication: Bluetooth Low Energy, ingebouwd in de Nano ESP32 (app Bluefruit Connect, UART)
 
-distance sensor - motors: nog te bepalen
+distance sensor - motors: ± 82 mm (sensorlijn tot wielas, volgens de [plaatsingstekening](technische%20tekeningen/mechanisch/readme.md))
 
-weight: nog te bepalen
+weight: 176 g (met batterij)
 
 speed: doel ≥ 1 m/s (theoretisch ± 1,8 m/s onbelast, zie [berekening toerental](bill%20of%20materials/readme.md#berekening-toerental-n20-motor-301))
 
