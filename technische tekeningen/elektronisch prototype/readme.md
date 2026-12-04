@@ -1,135 +1,41 @@
-# elektronisch schema – Arduino Nano + breakout boards (plan B)
+# elektronisch schema – Arduino Nano ESP32 + breakout boards (plan B)
 
-Schema van de lijnvolger: een Arduino Nano met breakout boards (BT05, DRV8833-module, QTR-8A, buck converter).
-Dezelfde aansluitingen worden gebruikt in de [proof of concepts](../../code/proof%20of%20concepts/readme.md).
+Schema van de lijnvolger: een Arduino Nano ESP32 met een Pololu DRV8833 motordriver en een QTR-8A lijnsensor, op een testprint.
+De onderdelen staan in de [bill of materials](../../bill%20of%20materials/readme.md), de code in [code/finaal](../../code/finaal/readme.md).
 
 ## schema
 
-Volledig schema met voeding: batterij → aan/uit-schakelaar → buck converter (5 V) voor de logica, en rechtstreeks naar VM van de motordriver. De onderdelen staan in de [bill of materials](../../bill%20of%20materials/readme.md).
-
 ![schema plan B](schema_planB.svg)
-
-## aansluitschema Arduino Nano
-
-![aansluitschema Arduino Nano](pinout.svg)
 
 ## pinout overzicht
 
-|Nano pin|functie|component|pin component|richting|
-|--------|-------|---------|-------------|--------|
-|A0|sensor 1 (links)|QTR-8A|1|ingang (analoog)|
-|A1|sensor 2|QTR-8A|2|ingang (analoog)|
-|A2|sensor 3|QTR-8A|3|ingang (analoog)|
-|A3|sensor 4|QTR-8A|4|ingang (analoog)|
-|A4|sensor 5|QTR-8A|5|ingang (analoog)|
-|A5|sensor 6|QTR-8A|6|ingang (analoog)|
-|A6|sensor 7|QTR-8A|7|ingang (analoog)|
-|A7|sensor 8 (rechts)|QTR-8A|8|ingang (analoog)|
-|D2|start/stop drukknop (INT0)|drukknop|–|ingang (interne pull-up)|
-|D5|motor A – PWM|DRV8833|AIN1|uitgang (PWM)|
-|D6|motor A – PWM|DRV8833|AIN2|uitgang (PWM)|
-|D7|IR-leds lijnsensor aan/uit|QTR-8A|LEDON|uitgang|
-|D8|motordriver aan/uit|DRV8833|STBY|uitgang|
-|D9|motor B – PWM|DRV8833|BIN1|uitgang (PWM)|
-|D10|motor B – PWM|DRV8833|BIN2|uitgang (PWM)|
-|D11|bluetooth RX (SoftwareSerial)|BT05|TXD|ingang|
-|D12|bluetooth TX (SoftwareSerial)|BT05|RXD (via spanningsdeler)|uitgang|
-|D13|status led (ingebouwd)|–|–|uitgang|
-
-Vrij voor later: D3 (PWM / INT1), D4, D0/D1 (USB-serial, vrijhouden om te kunnen uploaden).
-
-## keuze van de pinnen
-
-### QTR-8A lijnsensor → A0 – A7
-
-De QTR-8A heeft 8 analoge uitgangen. De Nano heeft precies 8 analoge ingangen (A0 – A7), dus elke sensor krijgt zijn eigen ADC-ingang.
-A6 en A7 zijn op de Nano **enkel analoog** bruikbaar (geen digitale I/O), dus ze zijn hier optimaal benut.
-De sensoren worden in volgorde aangesloten (sensor 1 → A0 … sensor 8 → A7), zodat de positieberekening in de code eenvoudig blijft.
-
-### DRV8833 motordriver → D5, D6, D9, D10 + D8
-
-De DRV8833 heeft **geen aparte PWM-ingang**: snelheid en draairichting worden geregeld door PWM op de ingangen zelf.
-Daarom moeten **alle vier** de ingangen (AIN1, AIN2, BIN1, BIN2) op een PWM-pin.
-
-|AIN1|AIN2|motor A|
-|----|----|-------|
-|PWM|0|vooruit, snelheid = duty cycle|
-|0|PWM|achteruit, snelheid = duty cycle|
-|0|0|uitbollen (coast)|
-|1|1|remmen (brake)|
-
-(idem voor BIN1/BIN2 en motor B)
-
-De Nano heeft 6 PWM-pinnen: D3, D5, D6, D9, D10, D11.
-
-- **Motor A → D5 / D6** (timer 0, ± 980 Hz)
-- **Motor B → D9 / D10** (timer 1, ± 490 Hz)
-- Elke motor zit zo op één timer, dus beide ingangen van een motor hebben dezelfde PWM-frequentie.
-- D3 blijft vrij omdat dit ook de tweede externe interrupt (INT1) is.
-
-Eén extra verbinding maakt samen de **5 aansluitingen** van de motorsturing:
-
-- **STBY → D8** (= nSLEEP van de DRV8833): hoog = driver actief, laag = driver uit (motoren gegarandeerd stil, bv. bij stop).
-
-> De gebruikte module heeft de pinnen `AIN1 AIN2 BIN1 BIN2 STBY GND` (+ 2× NC) en `VM GND AO1 AO2 BO1 BO2 GND` (+ NC). Er is **geen nFAULT-uitgang**.
-
-### BT05 bluetooth → D11 / D12
-
-De BT05 (Bluetooth Low Energy) wordt via `SoftwareSerial` aangesloten in plaats van op D0/D1. D0/D1 worden gedeeld met de USB-verbinding, zodat uploaden anders telkens het loskoppelen van de BT05 vereist.
-
-- **D11 (RX) ← TXD BT05**: rechtstreeks, de 3,3 V van de BT05 wordt door de Nano als hoog gelezen.
-- **D12 (TX) → RXD BT05**: via een **spanningsdeler**, want de RXD-ingang van de BT05 is 3,3 V.
-
-```
-D12 ──[ 1 kΩ ]──┬── RXD (BT05)
-                │
-             [ 2 kΩ ]
-                │
-               GND          5 V × 2k / (1k + 2k) = 3,3 V
-```
-
-### drukknop start/stop → D2
-
-D2 is externe interrupt **INT0**, zodat start/stop via `attachInterrupt()` direct reageert, ook als de loop bezig is.
-De knop wordt aangesloten tussen D2 en GND, met de interne pull-up (`INPUT_PULLUP`): niet ingedrukt = hoog, ingedrukt = laag (interrupt op `FALLING`).
-Zorg voor debounce in de code (bv. minimale tijd tussen twee drukken).
+|Nano ESP32 pin|functie|component|pin component|richting|
+|--------------|-------|---------|-------------|--------|
+|A0 – A7|sensor 1 – 8|-U3 QTR-8A|OUT1 – OUT8|ingang (analoog)|
+|D7|IR-leds lijnsensor aan/uit|-U3 QTR-8A|LEDON|uitgang|
+|D2|motor links|-U2 DRV8833|AIN1|uitgang (PWM)|
+|D3|motor links|-U2 DRV8833|AIN2|uitgang (PWM)|
+|D4|motor rechts|-U2 DRV8833|BIN2|uitgang (PWM)|
+|D5|motor rechts|-U2 DRV8833|BIN1|uitgang (PWM)|
+|D6|batterijmeting|-R1 / -R2|middenpunt spanningsdeler|ingang (analoog)|
+|D10|start/stop drukknop (naar GND)|-S2|–|ingang (interne pull-up)|
+|VIN|voeding|-G1 via -S1 en -F1|VBAT|–|
+|3V3|voeding lijnsensor|-U3 QTR-8A|VCC|uitgang 3,3 V|
 
 ## voeding
 
 ```
-batterij 2S (7,4 V) ── wipschakelaar ──┬── VM DRV8833 (motoren)
-                                       │
-                                       └── IN+ buck converter ── 5 V ──┬── 5V Nano
-                                                                       ├── VCC QTR-8A
-                                                                       └── VCC BT05
+batterij 2S (7,4 V) ── S1 aan/uit ── F1 PTC 1,85 A ──┬── VIN Nano ESP32
+                                                     ├── VIN DRV8833 (motoren) + C1 220 µF
+                                                     └── R1 20 kΩ ── D6 ── R2 10 kΩ ── GND
+
+3V3 Nano ESP32 ── VCC QTR-8A
 ```
 
-- Alle GND's (batterij, buck converter, Nano, DRV8833, QTR-8A, BT05) **verbinden**.
-- De 5 V van de buck converter gaat naar de **5V-pin** van de Nano, niet naar VIN.
-- **Buck converter eerst instellen op 5 V** (meten met multimeter) vóór de Nano aangesloten wordt.
-- De QTR-8A werkt op 5 V: de 3,3 V-bypass jumper op de sensor **niet** sluiten.
-
-## pin definities voor de code
-
-```cpp
-// QTR-8A lijnsensor
-const uint8_t sensorPins[8] = {A0, A1, A2, A3, A4, A5, A6, A7};
-const uint8_t LEDON  = 7;   // hoog = IR-leds aan
-
-// DRV8833 motordriver
-const uint8_t AIN1   = 5;   // motor A, PWM
-const uint8_t AIN2   = 6;   // motor A, PWM
-const uint8_t BIN1   = 9;   // motor B, PWM
-const uint8_t BIN2   = 10;  // motor B, PWM
-const uint8_t STBY   = 8;   // hoog = driver aan
-
-// BT05 bluetooth (SoftwareSerial)
-const uint8_t BT_RX  = 11;  // naar TXD van BT05
-const uint8_t BT_TX  = 12;  // naar RXD van BT05 (via spanningsdeler)
-
-// drukknop start/stop
-const uint8_t BUTTON = 2;   // INT0, INPUT_PULLUP
-
-// status led
-const uint8_t LED    = 13;
-```
+- Geen buck converter: de Nano ESP32 en de DRV8833 krijgen de batterijspanning rechtstreeks (VIN van de Nano ESP32: 6 – 21 V).
+- Alle pinnen van de Nano ESP32 werken op **3,3 V**. Daarom wordt de QTR-8A gevoed op 3,3 V (3,3 V-jumper op de sensor gesloten).
+- **Batterijmeting:** 8,4 V × 10 kΩ / (20 kΩ + 10 kΩ) = 2,8 V op D6, onder de 3,3 V.
+- **C1** vangt stroompieken van de motoren op: zo dicht mogelijk bij VIN/GND van de DRV8833 solderen. Let op de polariteit.
+- **F1** onderbreekt de stroom bij kortsluiting en wordt vanzelf terug geleidend als hij afgekoeld is.
+- SLP en FLT van de DRV8833 blijven los (SLP is op de board al hoog getrokken).
+- A4 – A7 zitten op ADC2 van de ESP32: die werken enkel zolang wifi uit staat. De code gebruikt alleen bluetooth (BLE).
