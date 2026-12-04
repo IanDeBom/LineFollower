@@ -34,6 +34,8 @@ Per motor zijn er 2 leds:
 |5V|VM|voeding (enkel voor deze test met leds)|
 |GND|GND||
 
+> Met echte motoren gaat VM niet naar 5V maar naar de batterij (2S, 7,4 V), en de GND van de batterij naar GND. Zo krijgen de motoren genoeg spanning en stroom, en wordt de Nano niet belast. In de finale robot zit VIN van de DRV8833 op de batterij (na S1 en de PTC-zekering).
+
 **Leds per motor** (motor A op AO1/AO2, motor B op BO1/BO2):
 ```
 AO1 ──[560 Ω]──┬── led vooruit  (lange poot hier) ──┬── AO2
