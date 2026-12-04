@@ -27,7 +27,7 @@ weight: nog te bepalen
 
 speed: doel ≥ 1 m/s (theoretisch ± 1,8 m/s onbelast, zie [berekening toerental](bill%20of%20materials/readme.md#berekening-toerental-n20-motor-301))
 
-kostprijs: ± € 40,92 per robot (zie [bill of materials](bill%20of%20materials/readme.md))
+kostprijs: ± € 41,50 per robot (zie [bill of materials](bill%20of%20materials/readme.md))
 
 ## inhoud van deze repository
 

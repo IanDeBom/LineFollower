@@ -29,10 +29,12 @@ Kostprijs van **één lijnvolger**: Arduino Nano ESP32 (dupe) met breakout board
 |17|Female header 1 × 15|Voetje voor de Nano ESP32 (insteekbaar)|nieuw|€ 0,061|2|€ 0,12|
 |18|Female header 1 × 8|Voetje voor de DRV8833-module (insteekbaar)|nieuw|€ 0,097|2|€ 0,19|
 |19|Motormount N20|Witte kunststof motorbeugel met schroeven en moeren|nieuw|€ 0,102|2|€ 0,20|
-|  |  |  |  |**totaal**|  |**€ 40,92**|
+|20|Schroefklem 2-polig (KF301-2P, 5,08 mm)|Aansluiting van de batterijdraden op de hoofdprint (20 st. $ 1,99)|nieuw|€ 0,089|1|€ 0,09|
+|21|Montagedraad|Massieve vertinde koperdraad met PVC-isolatie, ± 1 m per robot (rol van 10 m $ 5,48)|nieuw|€ 0,49|1 m|€ 0,49|
+|  |  |  |  |**totaal**|  |**€ 41,50**|
 
 
-> Het chassis van de robot staat nog niet in de BOM.
+> **Chassis:** de testprint van 100 × 80 mm (nr. 15) is meteen het chassis: alle onderdelen, de motormounts en de glijder worden erop gemonteerd. Zie de [plaatsingstekening](../technische%20tekeningen/mechanisch/readme.md).
 >
 > **Motoren 6 V op een batterij van 7,4 V:** de N20 is gemaakt voor 6 V. In de code wordt de snelheid beperkt met PWM, zodat de gemiddelde spanning op de motor rond 6 V blijft (± 70–75 % PWM, zie [berekening toerental](#berekening-toerental-n20-motor-301)).
 >
