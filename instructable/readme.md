@@ -8,10 +8,11 @@ Benodigd gereedschap: soldeerbout, soldeertin, montagedraad, kniptang, multimete
 bestel alle componenten uit de [bill of materials](../bill%20of%20materials/readme.md)  
 
 ### stap 2
-soldeer de voetjes op de hoofdprint (testprint 100 × 80 mm)  
+soldeer de voetjes op de hoofdprint (testprint 80 × 100 mm)  
 
 **Bovenkant:** Nano ESP32, DRV8833, schroefklem voor de batterij, schakelaar S1, drukknop S2 en de batterij.  
-**Onderkant:** al de rest (QTR-8A, motoren, wielen, glijder, PTC, C1, R1, R2).
+**Onderkant:** al de rest (QTR-8A, motoren, wielen, glijder, PTC, C1, R1, R2).  
+Plaatsing: zie de [plaatsingstekening](../technische%20tekeningen/mechanisch/readme.md).
 
 1. Soldeer 2 female headers 1 × 15 voor de Arduino Nano ESP32 (steek de Nano erin tijdens het solderen zodat de afstand klopt, haal hem er daarna weer uit).
 2. Soldeer 2 female headers 1 × 8 voor de DRV8833 (op dezelfde manier).
@@ -31,7 +32,7 @@ soldeer de batterijmeting en de startknop
 
 1. Soldeer R1 (20 kΩ) op de onderkant, tussen VBAT en D6.
 2. Soldeer R2 (10 kΩ) op de onderkant, tussen D6 en GND.
-3. Soldeer de drukknop S2 op de bovenkant, tussen D10 en GND.
+3. Soldeer de drukknop S2 op de bovenkant, tussen D10 en GND. Gebruik 2 diagonale pootjes van de knop.
 
 ### stap 5
 verbind de Nano ESP32 met de DRV8833  
@@ -64,11 +65,12 @@ monteer en verbind de QTR-8A
 monteer de motoren  
 
 1. Klik elke N20-motor in een motormount.
-2. Schroef de motormounts aan de onderkant van de hoofdprint, links en rechts.
-3. Soldeer 2 draden aan elke motor.
-4. Linkermotor: draden aan AOUT1 en AOUT2 van de DRV8833.
-5. Rechtermotor: draden aan BOUT2 en BOUT1 van de DRV8833.
-6. Duw de wielen op de assen.
+2. Plak isolatietape op de onderkant waar de motoren komen.
+3. Schroef de motormounts aan de onderkant van de hoofdprint, links en rechts.
+4. Soldeer 2 draden aan elke motor.
+5. Linkermotor: draden aan AOUT1 en AOUT2 van de DRV8833.
+6. Rechtermotor: draden aan BOUT2 en BOUT1 van de DRV8833.
+7. Duw de wielen op de assen.
 
 ### stap 8
 monteer de glijder  
@@ -83,7 +85,7 @@ sluit de batterij aan
 
 1. Zet S1 op uit.
 2. Meet met de multimeter de weerstand tussen VBAT en GND: er mag geen kortsluiting zijn.
-3. Bevestig de batterij op de bovenkant, boven de as van de motoren (dubbelzijdige tape of een bandje).
+3. Bevestig de batterij op de bovenkant, boven de as van de motoren, met velcro.
 4. Schroef de rode draad (+) in de + van de schroefklem, de zwarte draad (−) in de −.
 5. Steek de Nano ESP32 en de DRV8833 in hun headers.
 
