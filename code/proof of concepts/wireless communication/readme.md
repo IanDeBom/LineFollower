@@ -1,6 +1,9 @@
 # draadloze communicatie proof of concept
 minimale hard- en software waarmee aangetoond wordt dat duplex kan gecommuniceerd worden tussen de microcontroller en een smartphone (iPhone), gebruik makend van de app LightBlue.
 
+> **Vervangen in de lijnvolger:** de uiteindelijke robot gebruikt een **Arduino Nano ESP32** met **ingebouwde bluetooth (BLE)**. De BT05, de spanningsdeler en `SoftwareSerial` zijn daar niet meer nodig (zie [finaal programma](../../finaal/readme.md)).
+> Dit principe blijft geldig als vervanging: wie een **gewone Arduino Nano** (zonder bluetooth) gebruikt, kan draadloze communicatie op deze manier toevoegen met een BT05 of HM-10.
+
 ## Wat testen we?
 We sturen vanaf de gsm een commando naar de Arduino via bluetooth. De Arduino zet daarmee een led aan of uit en stuurt een antwoord terug.
 Zo zien we dat berichten **in beide richtingen** werken (gsm → Arduino en Arduino → gsm).
