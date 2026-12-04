@@ -20,5 +20,5 @@ Bronnen:
 * datasheet van de reeks: [pololu-micro-metal-gearmotors.pdf](pololu-micro-metal-gearmotors.pdf) ([Pololu](https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors.pdf))
 
 ### Opmerkingen voor de lijnvolger
-* De motor is gemaakt voor **6 V**, de batterij levert 7,4 V (8,4 V volgeladen). In de code wordt de snelheid daarom beperkt met de parameter `power` (PWM), zodat de gemiddelde spanning op de motor rond 6 V blijft (± 70–75 % PWM).
-* De blokkeerstroom (1,6 A) ligt boven de 1,5 A continu per kanaal van de DRV8833: de motor niet langdurig laten blokkeren.
+* De motor is gemaakt voor **6 V**, de batterij levert 7,4 V (8,4 V volgeladen). In de code wordt de snelheid daarom beperkt met PWM, zodat de gemiddelde spanning op de motor rond 6 V blijft (± 70–75 % PWM).
+* De blokkeerstroom (1,6 A) ligt boven de 1,2 A continu per kanaal van de DRV8833-module: de motor niet langdurig laten blokkeren.

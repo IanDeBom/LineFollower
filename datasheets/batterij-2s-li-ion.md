@@ -22,4 +22,4 @@ Spanningen van een 2S Li-Ion batterij (2 cellen van 3,0 – 4,2 V):
 
 ### Opmerkingen voor de lijnvolger
 * De robot gebruikt ± 0,1 – 3 A (elektronica + 2 motoren): ruim onder de 30 A van de batterij.
-* Het finale programma meet de batterijspanning en stopt de robot onder **6,2 V**, zodat de batterij niet te diep ontladen wordt.
+* De batterij niet verder ontladen dan ± 6,0 V: tijdig opladen.
