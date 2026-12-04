@@ -5,7 +5,11 @@ De robot volgt een zwarte lijn op wit papier met 8 IR-sensoren en een PID-regeli
 
 De robot is opgebouwd met een Arduino Nano ESP32 en breakout boards op een testprint (plan B).
 
-![plaatsing van de onderdelen op de testprint](technische%20tekeningen/mechanisch/plaatsing_planB.svg)
+|bovenaanzicht|zijaanzicht|
+|-------------|-----------|
+|![lijnvolger, bovenaanzicht](images/robot_bovenaanzicht.jpg)|![lijnvolger, zijaanzicht](images/robot_zijaanzicht.jpg)|
+
+De plaatsing van alle onderdelen staat in de [plaatsingstekening](technische%20tekeningen/mechanisch/readme.md).
 
 ## specifications
 
