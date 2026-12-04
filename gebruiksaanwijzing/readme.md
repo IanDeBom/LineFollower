@@ -99,15 +99,33 @@ De sensoren zien wit en zwart niet allemaal even sterk. Bij de kalibratie onthou
 * Opnieuw kalibreren is nodig bij een ander parcours, andere verlichting of als de hoogte van de glijder veranderd is.
 
 ### settings
-De robot rijdt met volgende parameters (standaardwaarden in de code):
+De robot rijdt stabiel met volgende parameters (getest, gemiddeld ± 0,55 m/s):
 
 |parameter|waarde|
 |---------|------|
-|cyclustijd|2000 µs (vast in de code)|
-|kp / ki / kd|0,015 / 0 / 0,20|
-|vs / vc|40 % / 25 %|
-|max / min|90 % / 45 %|
-|acc / brk|150 %/s / 0|
+|`kp` / `kd`|0,056 / 0,7|
+|`vs` / `vc`|60 % / 45 %|
+|`min`|60 %|
+|`ed`|30|
+|`ec`|900|
+|`acc` / `brk`|300 %/s / 0|
+
+De andere parameters staan op hun standaardwaarde (zie de tabel bij [commando's](#commandos)). De cyclustijd is 2000 µs (vast in de code).
+
+Instellen: stuur elke regel apart en bewaar daarna met `save`:
+
+```
+kp=0.056
+kd=0.7
+vs=60
+vc=45
+min=60
+ed=30
+ec=900
+acc=300
+brk=0
+save
+```
 
 ### start/stop button
 * **S2: start/stop.** Eén druk = starten, nog een druk = stoppen. Starten en stoppen kan ook met de commando's `start` en `stop`.
