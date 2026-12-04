@@ -3,3 +3,7 @@
 *.xlsx binary
 *.png binary
 *.eprj2 binary
+*.SLDPRT binary
+*.SLDDRW binary
+*.sldprt binary
+*.slddrw binary
