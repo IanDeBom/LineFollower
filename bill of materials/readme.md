@@ -65,3 +65,7 @@ $$
 
 Voorbeeld: met een wiel van 28,6 mm diameter geeft dit bij nominale spanning een theoretische maximale snelheid van
 $v = \pi \cdot d \cdot \frac{n}{60} = \pi \cdot 0{,}0286\ \text{m} \cdot \frac{1230}{60}\ \text{s}^{-1} \approx 1{,}8\ \text{m/s}$ (onbelast).
+
+## plan A: eigen PCB (niet gebruikt)
+
+Het eerste ontwerp was een eigen PCB met een ATmega32U4. Die werkte niet door kortsluiting tussen de pinnen (zoutresten van de flux). De onderdelenlijst van dat ontwerp staat apart in [bill of materials – plan A](plan%20A/readme.md).

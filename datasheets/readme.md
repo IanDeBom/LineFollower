@@ -86,3 +86,7 @@ Generieke drukknop (tactile switch), geen datasheet.
 |aansluitingen|3 pinnen: COM in het midden, links en rechts een contact|
 
 Aansluiten als aan/uit: batterij-plus op COM, één buitenste pin naar de robot, de andere buitenste pin niet aansluiten.
+
+## plan A: eigen PCB (niet gebruikt)
+
+Het eerste ontwerp was een eigen PCB met een ATmega32U4. Die werkte niet door kortsluiting tussen de pinnen (zoutresten van de flux). De datasheets van de onderdelen die enkel op die PCB zaten, staan apart in [datasheets – plan A](plan%20A/readme.md).
