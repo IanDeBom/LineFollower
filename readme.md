@@ -33,6 +33,8 @@ speed: gemiddeld ± 0,55 m/s gemeten over de rondetijden (theoretisch ± 1,8 m/s
 
 kostprijs: ± € 41,50 per robot (zie [bill of materials](bill%20of%20materials/readme.md))
 
+snelheid: officiëel gemeten 0.38m/s (0.58m/s zonder remsturing)
+
 ## inhoud van deze repository
 
 |map|inhoud|
